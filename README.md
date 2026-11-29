@@ -17,4 +17,4 @@ theory and coding answers are marked by the Gemini API.
   (check available names at https://ai.google.dev/gemini-api/docs/models) or wait a minute and retry.
 - Edit `questions.json` to add or change questions. Types: `theory`, `code`, `mcq`.
 - Tailwind loads from its CDN, so the page needs an internet connection. That is fine for local use; build Tailwind properly before real deployment.
-<!-- gitdraw: 1795874420 -->
+<!-- gitdraw: 1795960823 -->
