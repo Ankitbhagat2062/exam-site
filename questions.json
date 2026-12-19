@@ -1,0 +1,532 @@
+[
+ {
+  "id": "W1",
+  "section": "written",
+  "type": "written",
+  "marks": 10,
+  "text": "A telecom company stores the talk time balance of a prepaid SIM card, and that balance must never be changed directly from outside the class, because a wrong value would give away free calls. The balance can only grow through a recharge and only shrink when a call is made, and both must reject invalid amounts.\n(a) Explain encapsulation, private members and name mangling in Python, and why an outside assignment cannot change a private attribute.\n(b) Write a class PrepaidSim with a private balance and a getter, plus recharge() and make_call() methods.\n(c) In the driver code, prove that sim.__balance = 99999 does not change the real balance.",
+  "rubric": "Theory (3): encapsulation, __ private attribute, name mangling to _PrepaidSim__balance, outside assignment only creates a new attribute. Code (7): private balance, getter/@property, recharge() and make_call() reject invalid amounts, driver proves sim.__balance = 99999 leaves the real balance unchanged."
+ },
+ {
+  "id": "W2",
+  "section": "written",
+  "type": "written",
+  "marks": 10,
+  "text": "Inheritance and MRO.\n(a) Explain single, multilevel and multiple inheritance, the role of super(), the diamond problem and how C3 linearization resolves it.\n(b) Write classes A, B(A), C(A) and D(B, C), each with a greet() method that prints its name and calls super().greet().\n(c) Print D.__mro__, state the exact output of D().greet(), and explain why that order is produced.",
+  "rubric": "Theory (4): inheritance types, super(), diamond problem, C3/MRO idea. Code (4): correct class hierarchy with cooperative super().greet(). Explanation (2): MRO is D, B, C, A, object and greet output follows that order."
+ },
+ {
+  "id": "W3",
+  "section": "written",
+  "type": "written",
+  "marks": 10,
+  "text": "Abstract classes and polymorphism.\n(a) Explain abstract classes using the abc module (ABC, @abstractmethod) and how they enable polymorphism.\n(b) Design an Employee Payroll System: an abstract class Employee with an abstract method calculate_salary(), and subclasses FullTimeEmployee (monthly salary), PartTimeEmployee (hourly rate and hours) and Manager (salary plus bonus).\n(c) Create a list of mixed employees and print each name and salary in one loop, without checking types.",
+  "rubric": "Theory (3): ABC, @abstractmethod, TypeError on instantiation, polymorphism. Code (7): abstract Employee, three correct subclasses each overriding calculate_salary(), one loop over mixed objects printing salaries."
+ },
+ {
+  "id": "W4",
+  "section": "written",
+  "type": "written",
+  "marks": 10,
+  "text": "Exception handling.\n(a) Explain try, except, else, finally and raise, and when each block runs.\n(b) Create a user-defined exception BankBalanceError (inheriting from Exception) and a withdraw(balance, amount) function that raises it for an invalid or excessive amount.\n(c) Write a driver that shows the except, else and finally blocks each executing, with at least one successful and one failed withdrawal.",
+  "rubric": "Theory (3): purpose and order of try/except/else/finally/raise. Code (7): custom exception inherits Exception, withdraw() raises it correctly, driver catches it and clearly demonstrates except, else and finally."
+ },
+ {
+  "id": "W5",
+  "section": "written",
+  "type": "written",
+  "marks": 10,
+  "text": "Instance, class and static members.\n(a) Differentiate instance variables from class variables, and instance methods from @classmethod and @staticmethod methods.\n(b) Write a Student class that counts the number of objects created using a class variable, has a @classmethod from_string(cls, s) that builds a Student from 'Asha-87', and a @staticmethod is_pass(marks) returning True for marks of 40 or more.\n(c) Create three students (one through from_string) and print the count and pass status.",
+  "rubric": "Theory (3): instance vs class variables, which of self/cls/nothing each method type receives. Code (7): class-level counter incremented in __init__, working from_string classmethod, is_pass staticmethod, correct driver output."
+ },
+ {
+  "id": "W6",
+  "section": "written",
+  "type": "written",
+  "marks": 10,
+  "text": "Operator overloading and string representation.\n(a) Explain operator overloading with magic methods, and the difference between __str__ and __repr__.\n(b) Write a Money class (amount in rupees) that supports +, -, == and <, defines __str__ and __repr__, and uses functools.total_ordering to get the other comparison operators.\n(c) Show a driver that adds, subtracts and compares two Money objects, prints them with print(), and shows their repr().",
+  "rubric": "Theory (3): magic methods for operators, __str__ (readable) vs __repr__ (unambiguous). Code (7): __add__, __sub__, __eq__, __lt__, total_ordering applied correctly, __str__ and __repr__ defined, driver demonstrates them."
+ },
+ {
+  "id": "W7",
+  "section": "written",
+  "type": "written",
+  "marks": 10,
+  "text": "Iterators and context managers.\n(a) Explain the iterator protocol (__iter__, __next__) and the context manager protocol (__enter__, __exit__).\n(b) Write a custom iterable class Countdown(start) that yields start down to 1 and then stops, and use it in a for loop.\n(c) Write a context manager class Timer that records the start time on entering and prints the elapsed time on exiting, even if an exception occurs inside the with block.",
+  "rubric": "Theory (3): both protocols, StopIteration, how with calls __enter__/__exit__. Code (7): correct Countdown iterator raising StopIteration, Timer using time module with __exit__ always printing elapsed time, both used in a demo."
+ },
+ {
+  "id": "W8",
+  "section": "written",
+  "type": "written",
+  "marks": 10,
+  "text": "Object creation and metaclasses.\n(a) Explain the difference between __new__() and __init__(), and what a metaclass is (type as the default metaclass).\n(b) Write a Singleton class using __new__() and show that two objects created from it are the same object.\n(c) Write a metaclass-based Singleton (a class SingletonMeta overriding __call__) and show it also creates only one instance.",
+  "rubric": "Theory (3): __new__ creates, __init__ initialises; metaclass is the class of a class, type default. Code (7): working __new__ singleton, working SingletonMeta with __call__, both shown with an identity check (is)."
+ },
+ {
+  "id": "W9",
+  "section": "written",
+  "type": "written",
+  "marks": 10,
+  "text": "Object relationships and copying.\n(a) Differentiate association, aggregation and composition, and shallow copy from deep copy.\n(b) Write code showing composition (a Car that creates and owns its Engine) and aggregation (a Department that holds Employee objects that exist independently).\n(c) Create an object that contains a list, copy it with copy.copy() and copy.deepcopy(), change the original's list, and show which copy changes and why.",
+  "rubric": "Theory (3): the three relationships (lifetime/ownership) and shallow vs deep copy. Code (7): correct composition and aggregation examples, copy demo where the shallow copy sees the change and the deep copy does not, with explanation."
+ },
+ {
+  "id": "W10",
+  "section": "written",
+  "type": "written",
+  "marks": 10,
+  "text": "Library Management System.\n(a) Explain how encapsulation, inheritance and exception handling help in designing such a system.\n(b) Design classes Book (title, author, private availability status), Member, and subclasses StudentMember (limit 3 books) and TeacherMember (limit 10 books), with issue_book() and return_book() methods.\n(c) Define custom exceptions BookNotAvailableError and LimitExceededError, raise them in the right places, and write a driver that issues and returns books and handles both errors.",
+  "rubric": "Theory (2): benefits of encapsulation, inheritance, exceptions. Code (8): Book with encapsulated status, Member plus two subclasses with different limits, issue/return logic, two custom exceptions raised and caught in a working driver."
+ },
+ {
+  "id": "M1",
+  "type": "mcq",
+  "marks": 1,
+  "text": "Which keyword is used to define a class in Python?",
+  "code": "",
+  "options": [
+   "def",
+   "class",
+   "object",
+   "struct"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M2",
+  "type": "mcq",
+  "marks": 2,
+  "text": "What is the first parameter of an instance method conventionally named?",
+  "code": "",
+  "options": [
+   "this",
+   "cls",
+   "self",
+   "obj"
+  ],
+  "answer": 2,
+  "section": "mcq"
+ },
+ {
+  "id": "M3",
+  "type": "mcq",
+  "marks": 3,
+  "text": "What does name mangling change __data inside class Test to?",
+  "code": "",
+  "options": [
+   "_data",
+   "Test__data",
+   "_Test__data",
+   "__Test_data"
+  ],
+  "answer": 2,
+  "section": "mcq"
+ },
+ {
+  "id": "M4",
+  "type": "mcq",
+  "marks": 3,
+  "text": "A static method:",
+  "code": "",
+  "options": [
+   "Receives self",
+   "Receives cls",
+   "Receives neither self nor cls",
+   "Cannot be called from an object"
+  ],
+  "answer": 2,
+  "section": "mcq"
+ },
+ {
+  "id": "M5",
+  "type": "mcq",
+  "marks": 2,
+  "text": "Class variables are:",
+  "code": "",
+  "options": [
+   "Unique to each object",
+   "Shared by all objects of the class",
+   "Local to methods",
+   "Private by default"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M6",
+  "type": "mcq",
+  "marks": 2,
+  "text": "Every class in Python 3 implicitly inherits from:",
+  "code": "",
+  "options": [
+   "base",
+   "object",
+   "type",
+   "None"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M7",
+  "type": "mcq",
+  "marks": 3,
+  "text": "Which attribute shows the Method Resolution Order of a class?",
+  "code": "",
+  "options": [
+   "__order__",
+   "__mro__",
+   "__bases__",
+   "__resolve__"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M8",
+  "type": "mcq",
+  "marks": 4,
+  "text": "Python’s MRO is based on:",
+  "code": "",
+  "options": [
+   "Depth-first search",
+   "Breadth-first search",
+   "C3 linearization",
+   "Random order"
+  ],
+  "answer": 2,
+  "section": "mcq"
+ },
+ {
+  "id": "M9",
+  "type": "mcq",
+  "marks": 3,
+  "text": "Which method is used by print() to display an object?",
+  "code": "",
+  "options": [
+   "__repr__ only",
+   "__str__ (falls back to __repr__)",
+   "__print__",
+   "__display__"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M10",
+  "type": "mcq",
+  "marks": 2,
+  "text": "Which module provides support for abstract base classes?",
+  "code": "",
+  "options": [
+   "abstract",
+   "abc",
+   "base",
+   "typing"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M11",
+  "type": "mcq",
+  "marks": 4,
+  "text": "Can you create an object of an abstract class with unimplemented abstract methods?",
+  "code": "",
+  "options": [
+   "Yes",
+   "No, it raises TypeError",
+   "Only with super()",
+   "Only once"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M12",
+  "type": "mcq",
+  "marks": 4,
+  "text": "Duck typing in Python means:",
+  "code": "",
+  "options": [
+   "Checking the type before calling a method",
+   "An object’s suitability is determined by its methods/behavior, not its type",
+   "Using only built-in types",
+   "Strict type checking"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M13",
+  "type": "mcq",
+  "marks": 2,
+  "text": "Which keyword is used to raise an exception manually?",
+  "code": "",
+  "options": [
+   "throw",
+   "raise",
+   "except",
+   "error"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M14",
+  "type": "mcq",
+  "marks": 3,
+  "text": "Which block executes only if no exception occurs in try?",
+  "code": "",
+  "options": [
+   "except",
+   "finally",
+   "else",
+   "pass"
+  ],
+  "answer": 2,
+  "section": "mcq"
+ },
+ {
+  "id": "M15",
+  "type": "mcq",
+  "marks": 3,
+  "text": "What does Python do if a method is defined twice in the same class with different parameters?",
+  "code": "",
+  "options": [
+   "Overloads it",
+   "The last definition overrides the previous one",
+   "Raises SyntaxError",
+   "Keeps both"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M16",
+  "type": "mcq",
+  "marks": 4,
+  "text": "Which method actually creates a new instance before __init__ is called?",
+  "code": "",
+  "options": [
+   "__create__",
+   "__new__",
+   "__alloc__",
+   "__build__"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M17",
+  "type": "mcq",
+  "marks": 4,
+  "text": "What is the main purpose of __slots__?",
+  "code": "",
+  "options": [
+   "Speed up inheritance",
+   "Restrict attribute creation and reduce memory usage",
+   "Make attributes private",
+   "Enable multiple inheritance"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M18",
+  "type": "mcq",
+  "marks": 3,
+  "text": "Which magic method makes an object callable like a function?",
+  "code": "",
+  "options": [
+   "__func__",
+   "__call__",
+   "__invoke__",
+   "__run__"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M19",
+  "type": "mcq",
+  "marks": 4,
+  "text": "__getattr__ is called when:",
+  "code": "",
+  "options": [
+   "Any attribute is accessed",
+   "An attribute is not found by normal lookup",
+   "An attribute is set",
+   "An attribute is deleted"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M20",
+  "type": "mcq",
+  "marks": 4,
+  "text": "__getattribute__ is called:",
+  "code": "",
+  "options": [
+   "Only for missing attributes",
+   "For every attribute access",
+   "Only for methods",
+   "Never automatically"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M21",
+  "type": "mcq",
+  "marks": 4,
+  "text": "functools.total_ordering requires the class to define __eq__ and:",
+  "code": "",
+  "options": [
+   "All comparison methods",
+   "One of __lt__, __le__, __gt__, __ge__",
+   "__hash__",
+   "__cmp__"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M22",
+  "type": "mcq",
+  "marks": 4,
+  "text": "What does type('MyClass', (object,), {}) do?",
+  "code": "",
+  "options": [
+   "Returns the type of MyClass",
+   "Dynamically creates a new class",
+   "Raises an error",
+   "Creates an object"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M23",
+  "type": "mcq",
+  "marks": 4,
+  "text": "Defining __eq__ without __hash__ in a class makes its instances:",
+  "code": "",
+  "options": [
+   "Hashable by default",
+   "Unhashable",
+   "Immutable",
+   "Comparable with <"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M24",
+  "type": "mcq",
+  "marks": 4,
+  "text": "Which of these follows the Dependency Inversion principle?",
+  "code": "",
+  "options": [
+   "High-level modules depend on concrete classes",
+   "Both high-level and low-level modules depend on abstractions",
+   "Modules use global variables",
+   "Classes avoid interfaces"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M25",
+  "type": "mcq",
+  "marks": 4,
+  "text": "What is the output?",
+  "code": "class A: x = 10\na1 = A(); a2 = A()\na1.x = 20\nprint(a2.x)",
+  "options": [
+   "20",
+   "10",
+   "Error",
+   "None"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M26",
+  "type": "mcq",
+  "marks": 4,
+  "text": "What is the output?",
+  "code": "class A:\n    def __init__(self): self.__x = 5\nobj = A()\nprint(obj.__x)",
+  "options": [
+   "5",
+   "None",
+   "AttributeError",
+   "0"
+  ],
+  "answer": 2,
+  "section": "mcq"
+ },
+ {
+  "id": "M27",
+  "type": "mcq",
+  "marks": 4,
+  "text": "What is the output?",
+  "code": "class A: pass\nclass B(A): pass\nclass C(B): pass\nprint(C.__mro__[1].__name__)",
+  "options": [
+   "A",
+   "B",
+   "C",
+   "object"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M28",
+  "type": "mcq",
+  "marks": 4,
+  "text": "What is the output?",
+  "code": "class P:\n    def __add__(self, other): return \"Added\"\nprint(P() + P())",
+  "options": [
+   "Error",
+   "Added",
+   "None",
+   "P"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M29",
+  "type": "mcq",
+  "marks": 4,
+  "text": "Which built-in decorator caches a computed property on first access (Python 3.8+)?",
+  "code": "",
+  "options": [
+   "@lru_cache",
+   "@cached_property",
+   "@property",
+   "@cache_attr"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ },
+ {
+  "id": "M30",
+  "type": "mcq",
+  "marks": 4,
+  "text": "What does @abstractmethod do when used without inheriting from ABC (or using ABCMeta)?",
+  "code": "",
+  "options": [
+   "Prevents instantiation",
+   "Has no enforcing effect",
+   "Raises SyntaxError",
+   "Makes the method static"
+  ],
+  "answer": 1,
+  "section": "mcq"
+ }
+]
